@@ -1,5 +1,3 @@
-matching_engine
-matching_engine_debug
-test_*
-*_test
 *.o
+/matching_engine
+/matching_engine_debug
