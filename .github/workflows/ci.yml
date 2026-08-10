@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: make
+
+      - name: Correctness tests
+        run: make test
+
+      - name: Benchmark smoke test
+        run: ./matching_engine --producers 2 --symbols 2 --messages 50000
